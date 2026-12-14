@@ -1,0 +1,962 @@
+[
+  {
+    "id": "sqler-01",
+    "question": "小米的销售额是多少",
+    "expected_worker": "sqler",
+    "template": "{c}的销售额是多少",
+    "template_idx": 0,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-02",
+    "question": "华为2024年的营收和利润是多少",
+    "expected_worker": "sqler",
+    "template": "{c}2024年的营收和利润是多少",
+    "template_idx": 1,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-03",
+    "question": "苹果的手机销量排名第几",
+    "expected_worker": "sqler",
+    "template": "{c}的手机销量排名第几",
+    "template_idx": 2,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-04",
+    "question": "三星的市场份额是多少",
+    "expected_worker": "sqler",
+    "template": "{c}的市场份额是多少",
+    "template_idx": 3,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-05",
+    "question": "查询购买比亚迪产品的客户名单",
+    "expected_worker": "sqler",
+    "template": "查询购买{c}产品的客户名单",
+    "template_idx": 4,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-06",
+    "question": "小米的利润率是多少",
+    "expected_worker": "sqler",
+    "template": "{c}的利润率是多少",
+    "template_idx": 5,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-07",
+    "question": "统计华为各产品线的收入",
+    "expected_worker": "sqler",
+    "template": "统计{c}各产品线的收入",
+    "template_idx": 6,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-08",
+    "question": "苹果今年卖了多少台设备",
+    "expected_worker": "sqler",
+    "template": "{c}今年卖了多少台设备",
+    "template_idx": 7,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-09",
+    "question": "三星在各地的销售收入分布",
+    "expected_worker": "sqler",
+    "template": "{c}在各地的销售收入分布",
+    "template_idx": 8,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-10",
+    "question": "哪家公司的营收最高",
+    "expected_worker": "sqler",
+    "template": "哪家公司的营收最高",
+    "template_idx": 9,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-11",
+    "question": "小米的员工人均营收是多少",
+    "expected_worker": "sqler",
+    "template": "{c}的员工人均营收是多少",
+    "template_idx": 10,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-12",
+    "question": "查询华为的销售记录",
+    "expected_worker": "sqler",
+    "template": "查询{c}的销售记录",
+    "template_idx": 11,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-13",
+    "question": "苹果的客户数量有多少",
+    "expected_worker": "sqler",
+    "template": "{c}的客户数量有多少",
+    "template_idx": 12,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-14",
+    "question": "三星各季度的销售额趋势",
+    "expected_worker": "sqler",
+    "template": "{c}各季度的销售额趋势",
+    "template_idx": 13,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-15",
+    "question": "比亚迪的产品单价是多少",
+    "expected_worker": "sqler",
+    "template": "{c}的产品单价是多少",
+    "template_idx": 14,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-16",
+    "question": "按产品统计小米的销量",
+    "expected_worker": "sqler",
+    "template": "按产品统计{c}的销量",
+    "template_idx": 15,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-17",
+    "question": "华为的研发投入占营收比例",
+    "expected_worker": "sqler",
+    "template": "{c}的研发投入占营收比例",
+    "template_idx": 16,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-18",
+    "question": "苹果的净利润增长率",
+    "expected_worker": "sqler",
+    "template": "{c}的净利润增长率",
+    "template_idx": 17,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-19",
+    "question": "查询三星销量最高的产品",
+    "expected_worker": "sqler",
+    "template": "查询{c}销量最高的产品",
+    "template_idx": 18,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-20",
+    "question": "比亚迪在不同地区的市场份额",
+    "expected_worker": "sqler",
+    "template": "{c}在不同地区的市场份额",
+    "template_idx": 19,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-21",
+    "question": "小米的订单数量统计",
+    "expected_worker": "sqler",
+    "template": "{c}的订单数量统计",
+    "template_idx": 20,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-22",
+    "question": "华为的退货率是多少",
+    "expected_worker": "sqler",
+    "template": "{c}的退货率是多少",
+    "template_idx": 21,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-23",
+    "question": "对比苹果和三星的销售额",
+    "expected_worker": "sqler",
+    "template": "对比{c}和{d}的销售额",
+    "template_idx": 22,
+    "source": "template_120"
+  },
+  {
+    "id": "sqler-24",
+    "question": "列出三星销售额前五的产品",
+    "expected_worker": "sqler",
+    "template": "列出{c}销售额前五的产品",
+    "template_idx": 23,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-01",
+    "question": "小米有哪些合作伙伴",
+    "expected_worker": "graph_kg",
+    "template": "{c}有哪些合作伙伴",
+    "template_idx": 0,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-02",
+    "question": "华为和哪些公司有合作关系",
+    "expected_worker": "graph_kg",
+    "template": "{c}和哪些公司有合作关系",
+    "template_idx": 1,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-03",
+    "question": "苹果的供应商有哪些",
+    "expected_worker": "graph_kg",
+    "template": "{c}的供应商有哪些",
+    "template_idx": 2,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-04",
+    "question": "三星在哪些地区有业务",
+    "expected_worker": "graph_kg",
+    "template": "{c}在哪些地区有业务",
+    "template_idx": 3,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-05",
+    "question": "比亚迪和小米是什么关系",
+    "expected_worker": "graph_kg",
+    "template": "{c}和{d}是什么关系",
+    "template_idx": 4,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-06",
+    "question": "小米的竞争对手是谁",
+    "expected_worker": "graph_kg",
+    "template": "{c}的竞争对手是谁",
+    "template_idx": 5,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-07",
+    "question": "华为的供应链上有哪些公司",
+    "expected_worker": "graph_kg",
+    "template": "{c}的供应链上有哪些公司",
+    "template_idx": 6,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-08",
+    "question": "苹果投资了哪些公司",
+    "expected_worker": "graph_kg",
+    "template": "{c}投资了哪些公司",
+    "template_idx": 7,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-09",
+    "question": "三星和比亚迪有合作吗",
+    "expected_worker": "graph_kg",
+    "template": "{c}和{d}有合作吗",
+    "template_idx": 8,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-10",
+    "question": "比亚迪的子公司有哪些",
+    "expected_worker": "graph_kg",
+    "template": "{c}的子公司有哪些",
+    "template_idx": 9,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-11",
+    "question": "小米与哪些运营商合作",
+    "expected_worker": "graph_kg",
+    "template": "{c}与哪些运营商合作",
+    "template_idx": 10,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-12",
+    "question": "华为的芯片供应商是谁",
+    "expected_worker": "graph_kg",
+    "template": "{c}的芯片供应商是谁",
+    "template_idx": 11,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-13",
+    "question": "苹果和三星的竞争关系体现在哪些方面",
+    "expected_worker": "graph_kg",
+    "template": "{c}和{d}的竞争关系体现在哪些方面",
+    "template_idx": 12,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-14",
+    "question": "三星的生态合作伙伴有哪些",
+    "expected_worker": "graph_kg",
+    "template": "{c}的生态合作伙伴有哪些",
+    "template_idx": 13,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-15",
+    "question": "比亚迪在海外有哪些生产基地",
+    "expected_worker": "graph_kg",
+    "template": "{c}在海外有哪些生产基地",
+    "template_idx": 14,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-16",
+    "question": "小米的电池供应商是谁",
+    "expected_worker": "graph_kg",
+    "template": "{c}的电池供应商是谁",
+    "template_idx": 15,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-17",
+    "question": "华为和苹果有合资公司吗",
+    "expected_worker": "graph_kg",
+    "template": "{c}和{d}有合资公司吗",
+    "template_idx": 16,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-18",
+    "question": "苹果的渠道合作伙伴有哪些",
+    "expected_worker": "graph_kg",
+    "template": "{c}的渠道合作伙伴有哪些",
+    "template_idx": 17,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-19",
+    "question": "三星与哪些高校或研究机构合作",
+    "expected_worker": "graph_kg",
+    "template": "{c}与哪些高校或研究机构合作",
+    "template_idx": 18,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-20",
+    "question": "比亚迪的代工厂商是谁",
+    "expected_worker": "graph_kg",
+    "template": "{c}的代工厂商是谁",
+    "template_idx": 19,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-21",
+    "question": "小米的供应链关系网",
+    "expected_worker": "graph_kg",
+    "template": "{c}的供应链关系网",
+    "template_idx": 20,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-22",
+    "question": "华为和苹果之间的供应关系",
+    "expected_worker": "graph_kg",
+    "template": "{c}和{d}之间的供应关系",
+    "template_idx": 21,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-23",
+    "question": "苹果的合作伙伴分布在哪些国家",
+    "expected_worker": "graph_kg",
+    "template": "{c}的合作伙伴分布在哪些国家",
+    "template_idx": 22,
+    "source": "template_120"
+  },
+  {
+    "id": "graph_kg-24",
+    "question": "三星与哪些汽车厂商合作",
+    "expected_worker": "graph_kg",
+    "template": "{c}与哪些汽车厂商合作",
+    "template_idx": 23,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-01",
+    "question": "小米的快充技术有什么特点",
+    "expected_worker": "vec_kg",
+    "template": "{c}的快充技术有什么特点",
+    "template_idx": 0,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-02",
+    "question": "华为的芯片技术达到了什么水平",
+    "expected_worker": "vec_kg",
+    "template": "{c}的芯片技术达到了什么水平",
+    "template_idx": 1,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-03",
+    "question": "苹果的AI战略有什么特点",
+    "expected_worker": "vec_kg",
+    "template": "{c}的AI战略有什么特点",
+    "template_idx": 2,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-04",
+    "question": "三星的操作系统采用什么架构",
+    "expected_worker": "vec_kg",
+    "template": "{c}的操作系统采用什么架构",
+    "template_idx": 3,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-05",
+    "question": "比亚迪的电池技术原理是什么",
+    "expected_worker": "vec_kg",
+    "template": "{c}的电池技术原理是什么",
+    "template_idx": 4,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-06",
+    "question": "小米的折叠屏产品有什么特点",
+    "expected_worker": "vec_kg",
+    "template": "{c}的折叠屏产品有什么特点",
+    "template_idx": 5,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-07",
+    "question": "华为的自动驾驶方案是什么",
+    "expected_worker": "vec_kg",
+    "template": "{c}的自动驾驶方案是什么",
+    "template_idx": 6,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-08",
+    "question": "苹果在5G领域的技术优势有哪些",
+    "expected_worker": "vec_kg",
+    "template": "{c}在5G领域的技术优势有哪些",
+    "template_idx": 7,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-09",
+    "question": "三星的全球研发布局情况如何",
+    "expected_worker": "vec_kg",
+    "template": "{c}的全球研发布局情况如何",
+    "template_idx": 8,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-10",
+    "question": "比亚迪的企业文化是什么",
+    "expected_worker": "vec_kg",
+    "template": "{c}的企业文化是什么",
+    "template_idx": 9,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-11",
+    "question": "小米的技术路线是如何演进的",
+    "expected_worker": "vec_kg",
+    "template": "{c}的技术路线是如何演进的",
+    "template_idx": 10,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-12",
+    "question": "华为的产品设计理念是什么",
+    "expected_worker": "vec_kg",
+    "template": "{c}的产品设计理念是什么",
+    "template_idx": 11,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-13",
+    "question": "苹果的影像技术有哪些突破",
+    "expected_worker": "vec_kg",
+    "template": "{c}的影像技术有哪些突破",
+    "template_idx": 12,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-14",
+    "question": "三星的智能座舱有什么功能",
+    "expected_worker": "vec_kg",
+    "template": "{c}的智能座舱有什么功能",
+    "template_idx": 13,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-15",
+    "question": "比亚迪的芯片自研历程",
+    "expected_worker": "vec_kg",
+    "template": "{c}的芯片自研历程",
+    "template_idx": 14,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-16",
+    "question": "小米的生态战略有什么特点",
+    "expected_worker": "vec_kg",
+    "template": "{c}的生态战略有什么特点",
+    "template_idx": 15,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-17",
+    "question": "华为的海外市场布局情况如何",
+    "expected_worker": "vec_kg",
+    "template": "{c}的海外市场布局情况如何",
+    "template_idx": 16,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-18",
+    "question": "苹果的供应链管理策略是什么",
+    "expected_worker": "vec_kg",
+    "template": "{c}的供应链管理策略是什么",
+    "template_idx": 17,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-19",
+    "question": "三星的研发投入重点方向",
+    "expected_worker": "vec_kg",
+    "template": "{c}的研发投入重点方向",
+    "template_idx": 18,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-20",
+    "question": "比亚迪的专利布局情况",
+    "expected_worker": "vec_kg",
+    "template": "{c}的专利布局情况",
+    "template_idx": 19,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-21",
+    "question": "DNNGP论文使用了什么基因组预测方法",
+    "expected_worker": "vec_kg",
+    "template": "DNNGP论文使用了什么基因组预测方法",
+    "template_idx": 20,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-22",
+    "question": "DNNGP方法的技术特点是什么",
+    "expected_worker": "vec_kg",
+    "template": "DNNGP方法的技术特点是什么",
+    "template_idx": 21,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-23",
+    "question": "苹果的碳中和计划是什么",
+    "expected_worker": "vec_kg",
+    "template": "{c}的碳中和计划是什么",
+    "template_idx": 22,
+    "source": "template_120"
+  },
+  {
+    "id": "vec_kg-24",
+    "question": "三星的智能制造体系有哪些特点",
+    "expected_worker": "vec_kg",
+    "template": "{c}的智能制造体系有哪些特点",
+    "template_idx": 23,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-01",
+    "question": "你好",
+    "expected_worker": "chat",
+    "template": "你好",
+    "template_idx": 0,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-02",
+    "question": "您好",
+    "expected_worker": "chat",
+    "template": "您好",
+    "template_idx": 1,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-03",
+    "question": "谢谢你",
+    "expected_worker": "chat",
+    "template": "谢谢你",
+    "template_idx": 2,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-04",
+    "question": "谢谢你的帮助",
+    "expected_worker": "chat",
+    "template": "谢谢你的帮助",
+    "template_idx": 3,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-05",
+    "question": "再见",
+    "expected_worker": "chat",
+    "template": "再见",
+    "template_idx": 4,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-06",
+    "question": "拜拜",
+    "expected_worker": "chat",
+    "template": "拜拜",
+    "template_idx": 5,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-07",
+    "question": "你能做什么",
+    "expected_worker": "chat",
+    "template": "你能做什么",
+    "template_idx": 6,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-08",
+    "question": "你能帮我做什么",
+    "expected_worker": "chat",
+    "template": "你能帮我做什么",
+    "template_idx": 7,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-09",
+    "question": "请介绍一下你自己",
+    "expected_worker": "chat",
+    "template": "请介绍一下你自己",
+    "template_idx": 8,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-10",
+    "question": "你是谁",
+    "expected_worker": "chat",
+    "template": "你是谁",
+    "template_idx": 9,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-11",
+    "question": "请总结一下前面的对话",
+    "expected_worker": "chat",
+    "template": "请总结一下前面的对话",
+    "template_idx": 10,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-12",
+    "question": "刚才我们聊了什么",
+    "expected_worker": "chat",
+    "template": "刚才我们聊了什么",
+    "template_idx": 11,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-13",
+    "question": "我刚才问了什么",
+    "expected_worker": "chat",
+    "template": "我刚才问了什么",
+    "template_idx": 12,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-14",
+    "question": "把我的问题再说一遍",
+    "expected_worker": "chat",
+    "template": "把我的问题再说一遍",
+    "template_idx": 13,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-15",
+    "question": "今天天气怎么样",
+    "expected_worker": "chat",
+    "template": "今天天气怎么样",
+    "template_idx": 14,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-16",
+    "question": "现在几点了",
+    "expected_worker": "chat",
+    "template": "现在几点了",
+    "template_idx": 15,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-17",
+    "question": "你支持哪些功能",
+    "expected_worker": "chat",
+    "template": "你支持哪些功能",
+    "template_idx": 16,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-18",
+    "question": "我该怎么使用这个系统",
+    "expected_worker": "chat",
+    "template": "我该怎么使用这个系统",
+    "template_idx": 17,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-19",
+    "question": "这个系统能查哪些数据",
+    "expected_worker": "chat",
+    "template": "这个系统能查哪些数据",
+    "template_idx": 18,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-20",
+    "question": "你好，请回复我",
+    "expected_worker": "chat",
+    "template": "你好，请回复我",
+    "template_idx": 19,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-21",
+    "question": "辛苦了",
+    "expected_worker": "chat",
+    "template": "辛苦了",
+    "template_idx": 20,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-22",
+    "question": "好的，谢谢",
+    "expected_worker": "chat",
+    "template": "好的，谢谢",
+    "template_idx": 21,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-23",
+    "question": "我们继续吧",
+    "expected_worker": "chat",
+    "template": "我们继续吧",
+    "template_idx": 22,
+    "source": "template_120"
+  },
+  {
+    "id": "chat-24",
+    "question": "请用一句话介绍你自己",
+    "expected_worker": "chat",
+    "template": "请用一句话介绍你自己",
+    "template_idx": 23,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-01",
+    "question": "计算小米和华为2024年营收的增长率",
+    "expected_worker": "coder",
+    "template": "计算{c}和{d}2024年营收的增长率",
+    "template_idx": 0,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-02",
+    "question": "画一个五家公司市场份额的柱状图",
+    "expected_worker": "coder",
+    "template": "画一个五家公司市场份额的柱状图",
+    "template_idx": 1,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-03",
+    "question": "用代码统计苹果近三年的销量增速",
+    "expected_worker": "coder",
+    "template": "用代码统计{c}近三年的销量增速",
+    "template_idx": 2,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-04",
+    "question": "计算三星和比亚迪的利润率差异",
+    "expected_worker": "coder",
+    "template": "计算{c}和{d}的利润率差异",
+    "template_idx": 3,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-05",
+    "question": "把上面的数据做成折线图",
+    "expected_worker": "coder",
+    "template": "把上面的数据做成折线图",
+    "template_idx": 4,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-06",
+    "question": "用Python算一下小米首年交付量的月均",
+    "expected_worker": "coder",
+    "template": "用Python算一下{c}首年交付量的月均",
+    "template_idx": 5,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-07",
+    "question": "对比五家公司员工人均营收并画图",
+    "expected_worker": "coder",
+    "template": "对比五家公司员工人均营收并画图",
+    "template_idx": 6,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-08",
+    "question": "计算苹果研发投入占营收的比例",
+    "expected_worker": "coder",
+    "template": "计算{c}研发投入占营收的比例",
+    "template_idx": 7,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-09",
+    "question": "生成一个各公司技术标签的雷达图",
+    "expected_worker": "coder",
+    "template": "生成一个各公司技术标签的雷达图",
+    "template_idx": 8,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-10",
+    "question": "用代码分析销售额数据的分布",
+    "expected_worker": "coder",
+    "template": "用代码分析销售额数据的分布",
+    "template_idx": 9,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-11",
+    "question": "计算小米的同比增长率",
+    "expected_worker": "coder",
+    "template": "计算{c}的同比增长率",
+    "template_idx": 10,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-12",
+    "question": "画图展示华为各季度销售额",
+    "expected_worker": "coder",
+    "template": "画图展示{c}各季度销售额",
+    "template_idx": 11,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-13",
+    "question": "用代码求苹果和三星的营收差额",
+    "expected_worker": "coder",
+    "template": "用代码求{c}和{d}的营收差额",
+    "template_idx": 12,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-14",
+    "question": "统计五家公司2024年的总营收",
+    "expected_worker": "coder",
+    "template": "统计五家公司2024年的总营收",
+    "template_idx": 13,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-15",
+    "question": "把销售额数据按季度汇总",
+    "expected_worker": "coder",
+    "template": "把销售额数据按季度汇总",
+    "template_idx": 14,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-16",
+    "question": "计算小米的复合年增长率",
+    "expected_worker": "coder",
+    "template": "计算{c}的复合年增长率",
+    "template_idx": 15,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-17",
+    "question": "用Python生成市场份额饼图",
+    "expected_worker": "coder",
+    "template": "用Python生成市场份额饼图",
+    "template_idx": 16,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-18",
+    "question": "画一个苹果销量趋势图",
+    "expected_worker": "coder",
+    "template": "画一个{c}销量趋势图",
+    "template_idx": 17,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-19",
+    "question": "计算三星和比亚迪的市场份额差距",
+    "expected_worker": "coder",
+    "template": "计算{c}和{d}的市场份额差距",
+    "template_idx": 18,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-20",
+    "question": "用代码比较五家公司的利润率",
+    "expected_worker": "coder",
+    "template": "用代码比较五家公司的利润率",
+    "template_idx": 19,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-21",
+    "question": "统计小米各产品线的收入占比",
+    "expected_worker": "coder",
+    "template": "统计{c}各产品线的收入占比",
+    "template_idx": 20,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-22",
+    "question": "生成一个营收对比表格",
+    "expected_worker": "coder",
+    "template": "生成一个营收对比表格",
+    "template_idx": 21,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-23",
+    "question": "计算苹果的人均利润",
+    "expected_worker": "coder",
+    "template": "计算{c}的人均利润",
+    "template_idx": 22,
+    "source": "template_120"
+  },
+  {
+    "id": "coder-24",
+    "question": "用代码找出销售额最高的公司",
+    "expected_worker": "coder",
+    "template": "用代码找出销售额最高的公司",
+    "template_idx": 23,
+    "source": "template_120"
+  }
+]

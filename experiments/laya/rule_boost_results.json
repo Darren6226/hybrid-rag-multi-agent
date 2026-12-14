@@ -1,0 +1,348 @@
+[
+  {
+    "source": "paraphrase100_v2_base",
+    "before": {
+      "label": "before",
+      "accuracy": 0.74,
+      "per_worker": {
+        "sqler": {
+          "total": 20,
+          "correct": 19
+        },
+        "graph_kg": {
+          "total": 20,
+          "correct": 14
+        },
+        "vec_kg": {
+          "total": 20,
+          "correct": 20
+        },
+        "chat": {
+          "total": 20,
+          "correct": 16
+        },
+        "coder": {
+          "total": 20,
+          "correct": 5
+        }
+      }
+    },
+    "after": {
+      "label": "after",
+      "accuracy": 0.91,
+      "per_worker": {
+        "sqler": {
+          "total": 20,
+          "correct": 19
+        },
+        "graph_kg": {
+          "total": 20,
+          "correct": 14
+        },
+        "vec_kg": {
+          "total": 20,
+          "correct": 20
+        },
+        "chat": {
+          "total": 20,
+          "correct": 19
+        },
+        "coder": {
+          "total": 20,
+          "correct": 19
+        }
+      }
+    },
+    "overrides": 17,
+    "override_samples": [
+      [
+        "你有什么功能",
+        "vec_kg",
+        "chat",
+        "chat"
+      ],
+      [
+        "有哪些功能可以使用",
+        "vec_kg",
+        "chat",
+        "chat"
+      ],
+      [
+        "该系统可以查询哪些信息",
+        "sqler",
+        "chat",
+        "chat"
+      ],
+      [
+        "比较2024年小米与华为两家公司的营收增长幅度",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "展示五家企业的市场占有率柱状图",
+        "graph_kg",
+        "coder",
+        "coder"
+      ],
+      [
+        "比较三星与比亚迪的利润率差距",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "将上述数据转换为折线图形式",
+        "graph_kg",
+        "coder",
+        "coder"
+      ],
+      [
+        "绘制五家公司每位员工的平均收入对比图",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "绘制各个企业技术标签的雷达图",
+        "vec_kg",
+        "coder",
+        "coder"
+      ],
+      [
+        "通过编程分析销售额数据的分布情况",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "展示华为各个季度的销售额变化趋势图",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "2024年这五家企业的营业收入总和是多少",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "按季度统计销售额数据",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "求小米公司的复合年增长率是多少",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "如何使用Python绘制市场份额的饼状图",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "绘制苹果销售额变化趋势图",
+        "graph_kg",
+        "coder",
+        "coder"
+      ],
+      [
+        "三星与比亚迪在市场份额上的差异有多大",
+        "sqler",
+        "coder",
+        "coder"
+      ]
+    ]
+  },
+  {
+    "source": "template120_v2_base",
+    "before": {
+      "label": "before",
+      "accuracy": 0.8166666666666667,
+      "per_worker": {
+        "sqler": {
+          "total": 24,
+          "correct": 24
+        },
+        "graph_kg": {
+          "total": 24,
+          "correct": 18
+        },
+        "vec_kg": {
+          "total": 24,
+          "correct": 24
+        },
+        "chat": {
+          "total": 24,
+          "correct": 19
+        },
+        "coder": {
+          "total": 24,
+          "correct": 13
+        }
+      }
+    },
+    "after": {
+      "label": "after",
+      "accuracy": 0.9166666666666666,
+      "per_worker": {
+        "sqler": {
+          "total": 24,
+          "correct": 24
+        },
+        "graph_kg": {
+          "total": 24,
+          "correct": 18
+        },
+        "vec_kg": {
+          "total": 24,
+          "correct": 24
+        },
+        "chat": {
+          "total": 24,
+          "correct": 22
+        },
+        "coder": {
+          "total": 24,
+          "correct": 22
+        }
+      }
+    },
+    "overrides": 12,
+    "override_samples": [
+      [
+        "你能做什么",
+        "vec_kg",
+        "chat",
+        "chat"
+      ],
+      [
+        "你支持哪些功能",
+        "vec_kg",
+        "chat",
+        "chat"
+      ],
+      [
+        "这个系统能查哪些数据",
+        "vec_kg",
+        "chat",
+        "chat"
+      ],
+      [
+        "画一个五家公司市场份额的柱状图",
+        "graph_kg",
+        "coder",
+        "coder"
+      ],
+      [
+        "把上面的数据做成折线图",
+        "graph_kg",
+        "coder",
+        "coder"
+      ],
+      [
+        "对比五家公司员工人均营收并画图",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "生成一个各公司技术标签的雷达图",
+        "vec_kg",
+        "coder",
+        "coder"
+      ],
+      [
+        "画图展示华为各季度销售额",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "把销售额数据按季度汇总",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "用Python生成市场份额饼图",
+        "vec_kg",
+        "coder",
+        "coder"
+      ],
+      [
+        "统计小米各产品线的收入占比",
+        "sqler",
+        "coder",
+        "coder"
+      ],
+      [
+        "计算苹果的人均利润",
+        "sqler",
+        "coder",
+        "coder"
+      ]
+    ]
+  },
+  {
+    "source": "legacy25_v2_base",
+    "before": {
+      "label": "before",
+      "accuracy": 0.8,
+      "per_worker": {
+        "sqler": {
+          "total": 5,
+          "correct": 5
+        },
+        "graph_kg": {
+          "total": 5,
+          "correct": 2
+        },
+        "vec_kg": {
+          "total": 9,
+          "correct": 8
+        },
+        "chat": {
+          "total": 6,
+          "correct": 5
+        }
+      }
+    },
+    "after": {
+      "label": "after",
+      "accuracy": 0.84,
+      "per_worker": {
+        "sqler": {
+          "total": 5,
+          "correct": 5
+        },
+        "graph_kg": {
+          "total": 5,
+          "correct": 2
+        },
+        "vec_kg": {
+          "total": 9,
+          "correct": 8
+        },
+        "chat": {
+          "total": 6,
+          "correct": 6
+        }
+      }
+    },
+    "overrides": 1,
+    "override_samples": [
+      [
+        "你能做什么",
+        "vec_kg",
+        "chat",
+        "chat"
+      ]
+    ]
+  }
+]

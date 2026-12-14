@@ -8,7 +8,8 @@ from typing import Literal
 from typing_extensions import TypedDict
 from langgraph.graph import END
 from app.state import AgentState, trim_history, summarize_and_trim
-from app.config import supervisor_llm, summary_llm
+from app.config import supervisor_llm, summary_llm, ROUTER_BACKEND
+from app.laya_router import route_with_laya
 from app.routing_policy import create_default_policy, RoutingPolicyManager
 from langchain_core.messages import HumanMessage
 
@@ -90,10 +91,12 @@ def supervisor(state: AgentState):
     #    导致兜底A（"≥2个数据源已尝试"）误触发、sqler 等代理失去被调度机会。
     last_worker = None
     called_workers = set()
+    user_question = ""
 
     for msg in reversed(state["messages"]):
         # name 是 Pydantic 字段恒存在，须用 is None 判断（不能用 not hasattr）
         if isinstance(msg, HumanMessage) and getattr(msg, "name", None) is None:
+            user_question = msg.content
             break  # 到达本轮用户提问，停止回溯
         name = getattr(msg, "name", None)
         if name in members:
@@ -110,6 +113,24 @@ def supervisor(state: AgentState):
     logger.info("  已尝试: %s", list(called_workers) or '无')
     logger.info("  上一步: %s", last_worker or '无')
     logger.info("  策略状态: %s", policy_manager.get_routing_summary())
+
+    # 1.5 首轮路由可选用本地 Laya 快速路径（低置信度自动回退 LLM）
+    next_ = None
+    if (
+        ROUTER_BACKEND == "laya"
+        and not called_workers
+        and last_worker is None
+        and user_question
+    ):
+        decision = route_with_laya(user_question)
+        if decision is not None:
+            next_ = decision.next
+            logger.info(
+                "[Supervisor] Laya 快速路径: %s (confidence=%.3f, source=%s)",
+                decision.next,
+                decision.confidence,
+                decision.source,
+            )
 
     # 2. 构建动态 System Prompt
     system_prompt = (
@@ -152,12 +173,12 @@ def supervisor(state: AgentState):
     # state_updates 非 None 时包含 RemoveMessage + 摘要 SystemMessage，
     # 返回后由 add_messages reducer 更新 checkpoint（删除旧消息 + 插入摘要）
     effective_messages, state_updates = summarize_and_trim(state["messages"], summary_llm)
-    messages = [{"role": "system", "content": system_prompt}] + effective_messages
-    # 使用 supervisor_llm（支持 JSON 模式）
-    response = supervisor_llm.with_structured_output(Router).invoke(messages)
-    next_ = response["next"]
-
-    logger.info("[Supervisor] LLM 建议：%s", next_)
+    if next_ is None:
+        messages = [{"role": "system", "content": system_prompt}] + effective_messages
+        # 使用 supervisor_llm（支持 JSON 模式）
+        response = supervisor_llm.with_structured_output(Router).invoke(messages)
+        next_ = response["next"]
+        logger.info("[Supervisor] LLM 建议：%s", next_)
 
     # 3. 策略管理器干预 (仅保留回退逻辑)
     if next_ != "FINISH" and next_ != END:

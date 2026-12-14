@@ -9,6 +9,7 @@
 - **异构数据融合**：打通 MySQL（交易/客户/产品/竞品数据）、Neo4j（企业股权/供应链/技术图谱）、Milvus（文档向量嵌入）三种数据后端，Supervisor 按问题类型动态决定并行或串行调用多个 Agent
 - **工程化与安全**：抽象 ReAct Agent 工厂方法统一创建 5 个 Agent、消除重复代码；GraphRAG 并行索引构建（ThreadPoolExecutor + 超时预算兜底）；SQL 执行层做多因素安全校验（SELECT 白名单 + 只读事务 + 危险模式检测 + 长度限制）；Python 执行层基于 RestrictedPython 字节码级沙箱，限制 builtin 函数与白名单模块，隔离文件和网络操作
 - **系统评估体系**：基于 RAGAS 搭建评估管线，5 组对照实验（分块策略 / Top-K / 混合检索 / 重排序消融 / 路由准确率）逐模块量化效果
+- **本地决策模型路由**：可选接入本地部署的 Laya multilingual（mmBERT-base，Apache 2.0），首轮路由在本地完成，置信度不足或模型不可用时自动回退 LLM；默认关闭，不改变原有行为
 - **可观测与部署**：统一日志格式、懒加载 RAG 管线、Docker Compose 一键部署基础设施、FastAPI SSE 流式服务
 
 ## 技术栈
@@ -38,6 +39,29 @@ LangGraph · LangChain · DashScope（Qwen3.7-max）· MySQL · Neo4j · Milvus 
                                           └───────┘     │
                 └────────────── 汇总输出 ────────────────┘
 ```
+
+## 本地 Laya 路由（可选）
+
+除默认的 LLM 路由外，项目支持本地部署 [Laya multilingual](https://huggingface.co/convaiinnovations/laya-multilingual)（mmBERT-base，Apache 2.0）作为首轮快速路由：
+
+- 本地推理，不产生路由 API 调用；置信度低于 0.7、模型加载失败或推理异常时自动回退 LLM
+- 只作用于首轮路由，后续 worker 调度与终止逻辑不变；默认 `ROUTER_BACKEND=llm`，不配置时行为与原来一致
+- 模型权重约 647MB，不入库；完整实验数据与复现步骤见 [`experiments/laya/README.md`](experiments/laya/README.md)
+
+```bash
+pip install "laya==0.5.13" huggingface_hub
+python experiments/laya/download_laya.py   # 下载到 models/laya-multilingual
+```
+
+`.env` 配置：
+
+```bash
+ROUTER_BACKEND=laya
+LAYA_MODEL_PATH=models/laya-multilingual
+LAYA_CONFIDENCE_THRESHOLD=0.7
+```
+
+留出集 60 题结果：Laya 零样本 78.3%，0.7 门控覆盖 15%、接受样本 100% 正确、混合准确率 92.35%；LLM 基线 91.7%。模板集与改写集结果、规则层消融见实验目录。
 
 ## 快速开始
 
@@ -120,11 +144,14 @@ hybrid-rag-multi-agent/
 │   ├── graph_builder.py    #   LangGraph 图构建
 │   ├── tools.py            #   工具集（SQL/Python 沙箱等）
 │   ├── config.py           #   配置与 LLM/Embedding 初始化
+│   ├── ontology.py         #   领域本体（实体/关系约束与校验）
+│   ├── laya_router.py      #   本地 Laya 快速路由（可选）
 │   ├── database.py         #   数据初始化
 │   ├── enhanced_chunking.py#   增强分块策略
 │   ├── multimodal_pdf_parser.py # PDF 多模态解析
 │   └── evaluation.py       #   评估工具
 ├── tests/                  # pytest 单元测试
+├── experiments/laya/       # Laya 本地路由实验、评测数据与结果
 ├── benchmark.py            # 基准测试脚本
 ├── docker-compose-rag.yml  # 基础设施编排
 └── requirements.txt

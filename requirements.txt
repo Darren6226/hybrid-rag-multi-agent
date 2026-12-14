@@ -16,6 +16,9 @@ pydantic>=2.0.0
 dashscope>=1.14.0
 openai>=1.0.0               # SenseNova DeepSeek API（OpenAI 兼容）
 
+# 可选：本地 Laya 决策模型（ROUTER_BACKEND=laya）
+# pip install "laya==0.5.13"
+
 # 向量数据库 & 图数据库
 pymilvus>=2.3.0
 neo4j>=5.0.0

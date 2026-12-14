@@ -1,0 +1,602 @@
+[
+  {
+    "id": "hold-01",
+    "question": "统计小米的订单数量有多少",
+    "expected_worker": "sqler",
+    "source_question": "小米的订单数量统计",
+    "template_idx": 20,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-02",
+    "question": "统计小米的订单量",
+    "expected_worker": "sqler",
+    "source_question": "小米的订单数量统计",
+    "template_idx": 20,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-03",
+    "question": "统计小米的订单数量有多少",
+    "expected_worker": "sqler",
+    "source_question": "小米的订单数量统计",
+    "template_idx": 20,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-04",
+    "question": "华为产品退货比例有多高",
+    "expected_worker": "sqler",
+    "source_question": "华为的退货率是多少",
+    "template_idx": 21,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-05",
+    "question": "华为产品的退货比例如何",
+    "expected_worker": "sqler",
+    "source_question": "华为的退货率是多少",
+    "template_idx": 21,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-06",
+    "question": "华为产品的退货比例有多少",
+    "expected_worker": "sqler",
+    "source_question": "华为的退货率是多少",
+    "template_idx": 21,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-07",
+    "question": "苹果和三星的销售业绩哪个更好",
+    "expected_worker": "sqler",
+    "source_question": "对比苹果和三星的销售额",
+    "template_idx": 22,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-08",
+    "question": "苹果与三星在销售业绩方面有何差异",
+    "expected_worker": "sqler",
+    "source_question": "对比苹果和三星的销售额",
+    "template_idx": 22,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-09",
+    "question": "苹果和三星的销售业绩哪个更好",
+    "expected_worker": "sqler",
+    "source_question": "对比苹果和三星的销售额",
+    "template_idx": 22,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-10",
+    "question": "三星销量最高的五款产品是什么",
+    "expected_worker": "sqler",
+    "source_question": "列出三星销售额前五的产品",
+    "template_idx": 23,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-11",
+    "question": "三星销售排名前五的产品有哪些",
+    "expected_worker": "sqler",
+    "source_question": "列出三星销售额前五的产品",
+    "template_idx": 23,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-12",
+    "question": "三星卖得最好的五款产品是哪些",
+    "expected_worker": "sqler",
+    "source_question": "列出三星销售额前五的产品",
+    "template_idx": 23,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-13",
+    "question": "小米的供应链包含哪些上下游企业",
+    "expected_worker": "graph_kg",
+    "source_question": "小米的供应链关系网",
+    "template_idx": 20,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-14",
+    "question": "小米供应链的关联网络是怎样的",
+    "expected_worker": "graph_kg",
+    "source_question": "小米的供应链关系网",
+    "template_idx": 20,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-15",
+    "question": "小米的供应商网络是怎样的",
+    "expected_worker": "graph_kg",
+    "source_question": "小米的供应链关系网",
+    "template_idx": 20,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-16",
+    "question": "华为与苹果是否存在业务上的供货往来",
+    "expected_worker": "graph_kg",
+    "source_question": "华为和苹果之间的供应关系",
+    "template_idx": 21,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-17",
+    "question": "华为与苹果在供应链方面存在怎样的合作",
+    "expected_worker": "graph_kg",
+    "source_question": "华为和苹果之间的供应关系",
+    "template_idx": 21,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-18",
+    "question": "华为与苹果在供应链方面有何关联",
+    "expected_worker": "graph_kg",
+    "source_question": "华为和苹果之间的供应关系",
+    "template_idx": 21,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-19",
+    "question": "苹果的合作企业都位于哪些国家",
+    "expected_worker": "graph_kg",
+    "source_question": "苹果的合作伙伴分布在哪些国家",
+    "template_idx": 22,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-20",
+    "question": "苹果的合作企业位于哪些国家",
+    "expected_worker": "graph_kg",
+    "source_question": "苹果的合作伙伴分布在哪些国家",
+    "template_idx": 22,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-21",
+    "question": "哪些国家有苹果公司的合作方",
+    "expected_worker": "graph_kg",
+    "source_question": "苹果的合作伙伴分布在哪些国家",
+    "template_idx": 22,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-22",
+    "question": "三星与哪些汽车制造商有合作关系",
+    "expected_worker": "graph_kg",
+    "source_question": "三星与哪些汽车厂商合作",
+    "template_idx": 23,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-23",
+    "question": "哪些汽车品牌跟三星有合作关系",
+    "expected_worker": "graph_kg",
+    "source_question": "三星与哪些汽车厂商合作",
+    "template_idx": 23,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-24",
+    "question": "三星跟哪些汽车公司有合作关系",
+    "expected_worker": "graph_kg",
+    "source_question": "三星与哪些汽车厂商合作",
+    "template_idx": 23,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-25",
+    "question": "DNNGP这篇研究采用了哪些基因组预测技术",
+    "expected_worker": "vec_kg",
+    "source_question": "DNNGP论文使用了什么基因组预测方法",
+    "template_idx": 20,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-26",
+    "question": "DNNGP这篇论文采用了哪种基因组预测技术",
+    "expected_worker": "vec_kg",
+    "source_question": "DNNGP论文使用了什么基因组预测方法",
+    "template_idx": 20,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-27",
+    "question": "DNNGP这篇研究采用了哪些基因组预测技术",
+    "expected_worker": "vec_kg",
+    "source_question": "DNNGP论文使用了什么基因组预测方法",
+    "template_idx": 20,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-28",
+    "question": "DNNGP方法有哪些技术特性",
+    "expected_worker": "vec_kg",
+    "source_question": "DNNGP方法的技术特点是什么",
+    "template_idx": 21,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-29",
+    "question": "DNNGP方法有哪些技术特性",
+    "expected_worker": "vec_kg",
+    "source_question": "DNNGP方法的技术特点是什么",
+    "template_idx": 21,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-30",
+    "question": "DNNGP方法有哪些技术特征",
+    "expected_worker": "vec_kg",
+    "source_question": "DNNGP方法的技术特点是什么",
+    "template_idx": 21,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-31",
+    "question": "苹果公司为实现碳中和制定了怎样的方案",
+    "expected_worker": "vec_kg",
+    "source_question": "苹果的碳中和计划是什么",
+    "template_idx": 22,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-32",
+    "question": "苹果公司在减少碳排放方面有哪些具体措施",
+    "expected_worker": "vec_kg",
+    "source_question": "苹果的碳中和计划是什么",
+    "template_idx": 22,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-33",
+    "question": "苹果在碳中和方面有哪些具体措施",
+    "expected_worker": "vec_kg",
+    "source_question": "苹果的碳中和计划是什么",
+    "template_idx": 22,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-34",
+    "question": "三星的智能制造系统具备哪些独特之处",
+    "expected_worker": "vec_kg",
+    "source_question": "三星的智能制造体系有哪些特点",
+    "template_idx": 23,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-35",
+    "question": "三星的智能制造系统具备哪些独特特征",
+    "expected_worker": "vec_kg",
+    "source_question": "三星的智能制造体系有哪些特点",
+    "template_idx": 23,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-36",
+    "question": "三星的智能制造系统具备哪些独特之处",
+    "expected_worker": "vec_kg",
+    "source_question": "三星的智能制造体系有哪些特点",
+    "template_idx": 23,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-37",
+    "question": "您受累了",
+    "expected_worker": "chat",
+    "source_question": "辛苦了",
+    "template_idx": 20,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-38",
+    "question": "您受累了",
+    "expected_worker": "chat",
+    "source_question": "辛苦了",
+    "template_idx": 20,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-39",
+    "question": "您受累了",
+    "expected_worker": "chat",
+    "source_question": "辛苦了",
+    "template_idx": 20,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-40",
+    "question": "非常感谢",
+    "expected_worker": "chat",
+    "source_question": "好的，谢谢",
+    "template_idx": 21,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-41",
+    "question": "明白了，非常感谢",
+    "expected_worker": "chat",
+    "source_question": "好的，谢谢",
+    "template_idx": 21,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-42",
+    "question": "好的，非常感谢",
+    "expected_worker": "chat",
+    "source_question": "好的，谢谢",
+    "template_idx": 21,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-43",
+    "question": "让我们接着进行下去",
+    "expected_worker": "chat",
+    "source_question": "我们继续吧",
+    "template_idx": 22,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-44",
+    "question": "让我们接着进行",
+    "expected_worker": "chat",
+    "source_question": "我们继续吧",
+    "template_idx": 22,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-45",
+    "question": "让我们接着进行下去",
+    "expected_worker": "chat",
+    "source_question": "我们继续吧",
+    "template_idx": 22,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-46",
+    "question": "简单介绍一下你是谁",
+    "expected_worker": "chat",
+    "source_question": "请用一句话介绍你自己",
+    "template_idx": 23,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-47",
+    "question": "能否简单描述一下你的身份？",
+    "expected_worker": "chat",
+    "source_question": "请用一句话介绍你自己",
+    "template_idx": 23,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-48",
+    "question": "能否用简短的话描述一下你自己",
+    "expected_worker": "chat",
+    "source_question": "请用一句话介绍你自己",
+    "template_idx": 23,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-49",
+    "question": "小米各条产品线的收入比例是多少",
+    "expected_worker": "coder",
+    "source_question": "统计小米各产品线的收入占比",
+    "template_idx": 20,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-50",
+    "question": "计算小米不同产品系列在总收入中的比例",
+    "expected_worker": "coder",
+    "source_question": "统计小米各产品线的收入占比",
+    "template_idx": 20,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-51",
+    "question": "小米不同产品线的营收比例是多少",
+    "expected_worker": "coder",
+    "source_question": "统计小米各产品线的收入占比",
+    "template_idx": 20,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-52",
+    "question": "制作一份收入比较的表格",
+    "expected_worker": "coder",
+    "source_question": "生成一个营收对比表格",
+    "template_idx": 21,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-53",
+    "question": "制作一份收入比较的表格",
+    "expected_worker": "coder",
+    "source_question": "生成一个营收对比表格",
+    "template_idx": 21,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-54",
+    "question": "制作一份收入比较的表格",
+    "expected_worker": "coder",
+    "source_question": "生成一个营收对比表格",
+    "template_idx": 21,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-55",
+    "question": "苹果公司的人均利润是多少",
+    "expected_worker": "coder",
+    "source_question": "计算苹果的人均利润",
+    "template_idx": 22,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-56",
+    "question": "统计苹果产品平均每人的盈利情况",
+    "expected_worker": "coder",
+    "source_question": "计算苹果的人均利润",
+    "template_idx": 22,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-57",
+    "question": "苹果公司平均每人的利润是多少",
+    "expected_worker": "coder",
+    "source_question": "计算苹果的人均利润",
+    "template_idx": 22,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-58",
+    "question": "如何通过编写代码来识别销售额排名第一的企业",
+    "expected_worker": "coder",
+    "source_question": "用代码找出销售额最高的公司",
+    "template_idx": 23,
+    "variant": 1,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-59",
+    "question": "如何通过编程筛选出营收最高的企业",
+    "expected_worker": "coder",
+    "source_question": "用代码找出销售额最高的公司",
+    "template_idx": 23,
+    "variant": 2,
+    "fallback": false,
+    "source": "holdout_60"
+  },
+  {
+    "id": "hold-60",
+    "question": "编写代码检索销售额排名第一的企业",
+    "expected_worker": "coder",
+    "source_question": "用代码找出销售额最高的公司",
+    "template_idx": 23,
+    "variant": 3,
+    "fallback": false,
+    "source": "holdout_60"
+  }
+]
