@@ -12,6 +12,7 @@ build/
 # 环境变量
 .env
 .venv/
+.venv-typesafe/
 venv/
 env/
 
@@ -32,3 +33,10 @@ Thumbs.db
 # 运行时生成目录
 evaluation_results/
 llm_evaluation_results/
+
+# 运行时指纹（索引重建判定）
+.rag_fingerprint
+.graph_fingerprint
+
+# 本地模型权重（按 experiments/laya/README.md 下载，不入库）
+models/
