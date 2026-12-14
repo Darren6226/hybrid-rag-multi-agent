@@ -18,7 +18,17 @@ from langchain_core.prompts import PromptTemplate
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from app.config import (graph_llm, llm, embeddings, NEO4J_URL, MILVUS_URI,
-                        NEO4J_USERNAME, NEO4J_PASSWORD, MILVUS_HOST, MILVUS_PORT)
+                        NEO4J_USERNAME, NEO4J_PASSWORD, MILVUS_HOST, MILVUS_PORT,
+                        GRAPH_STRICT_MODE)
+from app.ontology import (
+    EXTRACTION_INSTRUCTIONS,
+    SanitizeReport,
+    allowed_nodes,
+    allowed_relationships,
+    fingerprint as ontology_fingerprint,
+    render_schema,
+    sanitize_graph_documents,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -126,6 +136,8 @@ def _build_graph_index(graph_conn, txt_documents: List[Document]) -> list:
 
     多文档并发处理（max_workers=5），单文档 LLM 调用超时由 graph_llm.request_timeout 兜底。
     某文档超时或失败不影响其他文档，不阻塞后续向量索引构建。
+    抽取受 app.ontology 约束：allowed_nodes / allowed_relationships 限定标签与关系，
+    抽取结果再按 domain/range 校验并按 GRAPH_STRICT_MODE 决定是否清理。
     """
     from langchain_experimental.graph_transformers import LLMGraphTransformer
     from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FutureTimeout
@@ -133,9 +145,22 @@ def _build_graph_index(graph_conn, txt_documents: List[Document]) -> list:
 
     logger.info("正在构建图知识库索引... (并行 %d 个文档块, max_workers=%d)",
                 len(txt_documents), _GRAPH_MAX_WORKERS)
-    graph_transformer = LLMGraphTransformer(llm=graph_llm, ignore_tool_usage=True)
+    logger.info("本体约束：%d 类实体，%d 条合法关系组合，模式=%s",
+                len(allowed_nodes()), len(allowed_relationships()),
+                "严格" if GRAPH_STRICT_MODE else "观察")
+    # 库级 strict_mode 固定关闭：它会在标签/关系归一前静默丢弃，
+    # 导致 Brand->Product 这类同义词无法保留；过滤统一由本体后校验执行。
+    graph_transformer = LLMGraphTransformer(
+        llm=graph_llm,
+        allowed_nodes=allowed_nodes(),
+        allowed_relationships=allowed_relationships(),
+        strict_mode=False,
+        ignore_tool_usage=True,
+        additional_instructions=EXTRACTION_INSTRUCTIONS,
+    )
 
     all_graph_documents = []
+    ontology_report = SanitizeReport()
     processed = 0
     total_start = time.time()
 
@@ -153,6 +178,8 @@ def _build_graph_index(graph_conn, txt_documents: List[Document]) -> list:
             idx = future_to_idx[future]
             try:
                 gd = future.result()
+                gd, doc_report = sanitize_graph_documents(gd, enforce=GRAPH_STRICT_MODE)
+                ontology_report.merge(doc_report)
                 all_graph_documents.extend(gd)
                 graph_conn.add_graph_documents(gd)
                 processed += 1
@@ -170,31 +197,121 @@ def _build_graph_index(graph_conn, txt_documents: List[Document]) -> list:
 
     total_elapsed = time.time() - total_start
     logger.info("图索引构建完成！图文档数: %d (总耗时 %.1fs)", len(all_graph_documents), total_elapsed)
+    if ontology_report.relationships_total:
+        logger.info("本体校验（%s）：%s",
+                    "严格" if GRAPH_STRICT_MODE else "观察", ontology_report.summary())
+        for sample in ontology_report.samples:
+            logger.info("  违规样本: %s", sample)
+        if not GRAPH_STRICT_MODE and (
+            ontology_report.relation_unknown or ontology_report.domain_range_invalid
+        ):
+            logger.warning(
+                "观察模式保留了违规三元组；确认本体覆盖率后设 GRAPH_STRICT_MODE=true 并重建图索引"
+            )
     return all_graph_documents
 
 
-def _build_cypher_chain(graph_conn):
+def _load_txt_documents() -> List[Document]:
+    """只加载 doc/ 下的 TXT 文档块（图索引语料），不解析 PDF。
+
+    图抽取需要比向量检索更细的块：语义分块在 embedding 不可用时会退化成
+    少量大块，导致实体关系召回不足，因此这里改用固定 800 字的递归分块。
+    """
+    from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+    _, doc_dir, _ = _get_project_dirs()
+    txt_paths = sorted(glob.glob(os.path.join(doc_dir, "*.txt")))
+    if not txt_paths:
+        logger.warning("doc/ 目录下未找到 TXT 文档：%s", doc_dir)
+        return []
+
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=800,
+        chunk_overlap=100,
+        separators=["\n\n", "\n", "。", "；", "，", " ", ""],
+    )
+    documents: List[Document] = []
+    for txt_path in txt_paths:
+        with open(txt_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        chunks = splitter.split_text(content)
+        documents.extend(
+            Document(page_content=text, metadata={"source": txt_path}) for text in chunks
+        )
+        logger.info("图语料分块：%s -> %d 块", os.path.basename(txt_path), len(chunks))
+    return documents
+
+
+def _ensure_entity_constraints(graph_conn):
+    """为每类实体创建 id 唯一约束，避免重复节点并加速 MERGE。"""
+    for label in allowed_nodes():
+        try:
+            graph_conn.query(
+                f"CREATE CONSTRAINT {label.lower()}_id_unique IF NOT EXISTS "
+                f"FOR (n:{label}) REQUIRE n.id IS UNIQUE"
+            )
+        except Exception as error:  # noqa: BLE001 - 约束失败不阻断构图
+            logger.warning("创建 %s 唯一约束失败: %s", label, str(error)[:120])
+
+
+def rebuild_graph_index(graph_conn=None, txt_documents=None) -> int:
+    """按当前本体清空并重建图索引，返回写入的图文档数。
+
+    触发条件由 _compute_graph_fingerprint() 判定：文档、本体或抽取模式变化。
+    """
+    if graph_conn is None:
+        from langchain_community.graphs import Neo4jGraph
+
+        graph_conn = Neo4jGraph(
+            url=NEO4J_URL, username=NEO4J_USERNAME, password=NEO4J_PASSWORD, database="neo4j"
+        )
+    if txt_documents is None:
+        txt_documents = _load_txt_documents()
+
+    logger.info("开始重建图索引：清空旧图谱...")
+    graph_conn.query("MATCH (n) DETACH DELETE n")
+    _ensure_entity_constraints(graph_conn)
+
+    documents = _build_graph_index(graph_conn, txt_documents)
+    expected = len(txt_documents)
+    if not documents:
+        logger.error("图索引重建未产出任何图文档，不保存指纹，下次启动将重试")
+    elif len(documents) < expected:
+        logger.warning(
+            "图索引部分失败：%d/%d 个文档块成功，不保存指纹，下次启动将重试",
+            len(documents), expected,
+        )
+    else:
+        _save_graph_fingerprint(_compute_graph_fingerprint())
+    logger.info("图索引重建完成，图文档数：%d", len(documents))
+    return len(documents)
+
+
+def _build_cypher_chain(graph_conn, return_intermediate_steps: bool = False):
     """构建 GraphCypherQAChain"""
     from langchain_community.chains.graph_qa.cypher import GraphCypherQAChain
 
     cypher_prompt_template = """You are a Neo4j Cypher expert. Generate syntactically correct Cypher queries.
 
-Schema:
+Live database schema:
 {schema}
 
+Ontology (authoritative — use ONLY these labels and relationship types):
+{ontology}
+
 Important rules:
-1. Company names are stored as FULL names (e.g., "小米科技有限责任公司"). ALWAYS use CONTAINS for partial matching
-2. Use pattern: WHERE c.id CONTAINS 'keyword' instead of exact match
-3. For querying technologies of a company, use: (c:Company)-[:HAS_TECHNOLOGY]->(t:Technology)
-4. For querying partners of a company, use: (c:Company)-[:PARTNER_OF]->(p)
-5. For querying where a company operates, use: (c:Company)-[:OPERATES_IN]->(l:Location) or (c:Company)-[:EXPANDS_TO]->(l:Location)
-6. For querying products, use: (c:Company)-[:HAS_PRODUCT]->(p:Product)
-7. NEVER use undefined variables
-8. ALWAYS start with MATCH keyword
-9. Use OPTIONAL MATCH to handle cases where relationships might not exist
-10. When querying technologies, check HAS_TECHNOLOGY and DEVELOPS relationships
-11. When querying partnerships, check PARTNER_OF and PARTNERS_WITH relationships
-12. Return meaningful columns with aliases
+1. Entity ids store canonical short names (e.g. "小米", "华为"). ALWAYS use CONTAINS for partial matching:
+   WHERE c.id CONTAINS '小米'
+2. NEVER use undefined variables
+3. ALWAYS start with MATCH keyword
+4. Use OPTIONAL MATCH when relationships might not exist
+5. Return meaningful columns with aliases
+6. Do not invent node labels or relationship types outside the ontology
+7. PARTNER_OF and COMPETES_WITH are symmetric: match without arrow direction
+8. For "有哪些/哪些" listing questions, filter only by company; do NOT add category
+   filters such as t.id CONTAINS '芯片' (technology names may not contain the category word)
+9. Joint brands may be attached to either partner; when asked about a brand
+   co-launched by two companies, check HAS_PRODUCT on both partners
 
 Examples:
 {examples}
@@ -204,29 +321,38 @@ Cypher:"""
 
     improved_examples = [
         {"question": "都有哪些公司？", "query": "MATCH (c:Company) RETURN c.id as company"},
-        {"question": "小米在技术创新方面有什么突破？",
-         "query": "MATCH (c:Company)-[:HAS_TECHNOLOGY|DEVELOPS]->(t) WHERE c.id CONTAINS '小米' RETURN c.id as company, t.id as technology"},
         {"question": "华为有哪些技术？",
          "query": "MATCH (c:Company)-[:HAS_TECHNOLOGY]->(t:Technology) WHERE c.id CONTAINS '华为' RETURN t.id as technology"},
+        {"question": "华为有哪些自研芯片？",
+         "query": "MATCH (c:Company)-[:HAS_TECHNOLOGY]->(t:Technology) WHERE c.id CONTAINS '华为' RETURN t.id as technology"},
+        {"question": "苹果有哪些产品？",
+         "query": "MATCH (c:Company)-[:HAS_PRODUCT]->(p:Product) WHERE c.id CONTAINS '苹果' RETURN p.id as product"},
         {"question": "小米与哪些公司有合作关系？",
-         "query": "MATCH (c:Company)-[:PARTNER_OF|PARTNERS_WITH]->(p) WHERE c.id CONTAINS '小米' RETURN p.id as partner"},
-        {"question": "苹果和哪些公司有合作？",
-         "query": "MATCH (c:Company)-[:PARTNER_OF|PARTNERS_WITH]->(p) WHERE c.id CONTAINS '苹果' RETURN p.id as partner"},
-        {"question": "对比小米和华为的技术创新侧重点",
-         "query": "MATCH (c:Company)-[:HAS_TECHNOLOGY|DEVELOPS]->(t) WHERE c.id CONTAINS '小米' OR c.id CONTAINS '华为' RETURN c.id as company, collect(t.id) as technologies"},
+         "query": "MATCH (c:Company)-[:PARTNER_OF]-(p) WHERE c.id CONTAINS '小米' RETURN p.id as partner"},
+        {"question": "谁给小米供应电池？",
+         "query": "MATCH (s:Company)-[:SUPPLIES]->(c:Company) WHERE c.id CONTAINS '小米' RETURN s.id as supplier"},
+        {"question": "华为和赛力斯合作推出了什么品牌？",
+         "query": "MATCH (h:Company)-[:PARTNER_OF]-(s:Company), (h)-[:HAS_PRODUCT]->(p:Product) WHERE h.id CONTAINS '华为' AND s.id CONTAINS '赛力斯' RETURN p.id as brand"},
+        {"question": "三星给苹果供应什么？",
+         "query": "MATCH (s:Company)-[:SUPPLIES]->(c:Company) WHERE s.id CONTAINS '三星' AND c.id CONTAINS '苹果' RETURN s.id as supplier, c.id as customer"},
+        {"question": "小米SU7用了哪些技术？",
+         "query": "MATCH (p:Product)-[:USES_TECHNOLOGY]->(t:Technology) WHERE p.id CONTAINS 'SU7' RETURN p.id as product, t.id as technology"},
+        {"question": "苹果和三星是什么关系？",
+         "query": "MATCH (a:Company)-[r]-(b:Company) WHERE a.id CONTAINS '苹果' AND b.id CONTAINS '三星' RETURN type(r) as relation"},
         {"question": "小米在哪些地区有业务？",
-         "query": "MATCH (c:Company)-[:OPERATES_IN|EXPANDS_TO]->(l) WHERE c.id CONTAINS '小米' RETURN l.id as location"},
-        {"question": "华为的合作伙伴有哪些？",
-         "query": "MATCH (c:Company)-[:PARTNER_OF|PARTNERS_WITH]->(p) WHERE c.id CONTAINS '华为' RETURN p.id as partner, labels(p)[0] as type"},
+         "query": "MATCH (c:Company)-[:OPERATES_IN]->(l:Location) WHERE c.id CONTAINS '小米' RETURN l.id as location"},
+        {"question": "哪些公司和小米竞争？",
+         "query": "MATCH (c:Company)-[:COMPETES_WITH]-(r:Company) WHERE c.id CONTAINS '小米' RETURN r.id as competitor"},
     ]
 
     cypher_prompt = PromptTemplate(
         template=cypher_prompt_template,
         input_variables=["schema", "question"],
         partial_variables={
+            "ontology": render_schema(),
             "examples": "\n".join(
                 f"Question: {ex['question']}\nCypher: {ex['query']}" for ex in improved_examples
-            )
+            ),
         },
     )
 
@@ -235,10 +361,12 @@ Cypher:"""
         cypher_llm=graph_llm,
         qa_llm=llm,
         cypher_prompt=cypher_prompt,
-        validate_cypher=True,
+        # 关闭内置 Cypher 路径校正：CypherQueryCorrector 在复杂查询上会正则回溯卡死，
+        # 本体 prompt 已限定标签与关系，非法查询由执行异常兜底。
+        validate_cypher=False,
         allow_dangerous_requests=True,
-        top_k=3,
-        return_intermediate_steps=False,
+        top_k=20,
+        return_intermediate_steps=return_intermediate_steps,
     )
 
 
@@ -281,6 +409,41 @@ def _save_fingerprint(fingerprint: str):
     fp_file = os.path.join(current_dir, ".rag_fingerprint")
     with open(fp_file, "w", encoding="utf-8") as f:
         f.write(fingerprint)
+
+
+def _compute_graph_fingerprint() -> str:
+    """图指纹 = 文档指纹 + 本体指纹 + 抽取模式，任一变化都触发重建。"""
+    hasher = hashlib.sha256()
+    hasher.update(_compute_doc_fingerprint().encode("utf-8"))
+    hasher.update(ontology_fingerprint().encode("utf-8"))
+    hasher.update(f"strict:{GRAPH_STRICT_MODE}".encode("utf-8"))
+    return hasher.hexdigest()
+
+
+def _load_saved_graph_fingerprint() -> Optional[str]:
+    """读取上次保存的图指纹，若不存在返回 None"""
+    current_dir, _, _ = _get_project_dirs()
+    fp_file = os.path.join(current_dir, ".graph_fingerprint")
+    if os.path.exists(fp_file):
+        with open(fp_file, "r", encoding="utf-8") as f:
+            return f.read().strip()
+    return None
+
+
+def _save_graph_fingerprint(fingerprint: str):
+    """保存图指纹到文件"""
+    current_dir, _, _ = _get_project_dirs()
+    fp_file = os.path.join(current_dir, ".graph_fingerprint")
+    with open(fp_file, "w", encoding="utf-8") as f:
+        f.write(fingerprint)
+
+
+def _graph_index_is_current(graph_conn) -> bool:
+    """图指纹一致且图非空时复用，否则需要重建。"""
+    if _load_saved_graph_fingerprint() != _compute_graph_fingerprint():
+        return False
+    existing = graph_conn.query("MATCH (n) RETURN count(n) as cnt")
+    return bool(existing and existing[0].get("cnt", 0) > 0)
 
 
 def _build_vectorstore(documents: List[Document]):
@@ -526,11 +689,14 @@ def init_rag(force: bool = False):
                     logger.info("Neo4j 连接成功")
                     graph = graph_conn
 
-                    existing = graph_conn.query("MATCH (n) RETURN count(n) as cnt")
-                    if existing and existing[0].get("cnt", 0) > 0:
-                        logger.info("Neo4j 已有 %d 个节点，跳过图索引构建", existing[0]["cnt"])
-                        cypher_chain = _build_cypher_chain(graph_conn)
-                        logger.info("Cypher Chain 构建成功")
+                    _ensure_entity_constraints(graph_conn)
+                    if _graph_index_is_current(graph_conn):
+                        logger.info("图索引指纹一致，跳过图索引构建")
+                    else:
+                        logger.info("图索引不存在或指纹不一致，按当前本体重建图索引...")
+                        rebuild_graph_index(graph_conn, _load_txt_documents())
+                    cypher_chain = _build_cypher_chain(graph_conn)
+                    logger.info("Cypher Chain 构建成功")
 
                     _initialized = True
                     logger.info("=" * 50)
@@ -570,14 +736,16 @@ def init_rag(force: bool = False):
 
         graph = graph_conn
 
-        if graph_conn and txt_documents:
+        if graph_conn:
             try:
-                # 检查 Neo4j 是否已有图数据，避免重复构建
-                existing = graph_conn.query("MATCH (n) RETURN count(n) as cnt")
-                if existing and existing[0].get("cnt", 0) > 0:
-                    logger.info("Neo4j 已有 %d 个节点，跳过图索引构建", existing[0]["cnt"])
+                _ensure_entity_constraints(graph_conn)
+                if _graph_index_is_current(graph_conn):
+                    logger.info("图索引指纹一致，跳过图索引构建")
+                elif txt_documents:
+                    logger.info("图索引不存在或指纹不一致，按当前本体重建")
+                    rebuild_graph_index(graph_conn, txt_documents)
                 else:
-                    _build_graph_index(graph_conn, txt_documents)
+                    logger.warning("无 TXT 文档，跳过图索引构建")
             except Exception as e:
                 logger.error("图索引构建失败: %s", e, exc_info=True)
 
@@ -695,6 +863,7 @@ __all__ = [
     "get_graph",
     "get_processed_documents",
     "process_pdf_with_multimodal",
+    "rebuild_graph_index",
     # 向后兼容：直接访问模块变量
     "vectorstore",
     "cypher_chain",
